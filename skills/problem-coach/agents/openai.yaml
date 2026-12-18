@@ -1,0 +1,3 @@
+interface:
+  display_name: "Problem Coach · 解题陪练"
+  short_description: "从真实作答定位首个错步，用分级提示和条件变式训练独立解题"

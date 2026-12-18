@@ -1,0 +1,25 @@
+name: "使用问题 / Bug report"
+description: "报告错误讲解、意外写入或无法触发等问题。Report unexpected behavior."
+body:
+  - type: markdown
+    attributes:
+      value: "请用脱敏示例。Use anonymized examples only."
+  - type: input
+    id: environment
+    attributes:
+      label: "技能、客户端及版本 / Skill, client and version"
+      placeholder: "problem-coach, Codex, v1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "最小复现提问和步骤 / Minimal prompt and steps"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "实际表现与预期 / Actual and expected behavior"
+    validations:
+      required: true

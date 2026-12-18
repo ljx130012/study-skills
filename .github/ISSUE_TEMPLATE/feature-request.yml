@@ -1,0 +1,16 @@
+name: "改进建议 / Feature request"
+description: "提出教学策略、学科示例或指令精简建议。Suggest an improvement."
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "学习场景和困难 / Learning scenario and difficulty"
+      description: "请提供自拟或脱敏提问。Use an original or anonymized prompt."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: "怎样判断改进有效？ / What would success look like?"
+    validations:
+      required: true
