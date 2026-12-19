@@ -1,14 +1,14 @@
 # Study Skills
 
-[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.0.0](https://img.shields.io/badge/release-v1.0.0-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.0.0)　[简体中文](README.md) · English
+[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.1.0](https://img.shields.io/badge/release-v1.1.0-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.1.0)　[简体中文](README.md) · English
 
-**From understanding concepts to solving unfamiliar problems.** Two independent AI skills for source-linked notes, guided practice and feedback on the first faulty step in an argument.
+**From understanding concepts to solving unfamiliar problems.** Study Wiki connects evidence to decisions. Problem Coach lets you try a new task, explain your choice and check the result. Each skill also works on its own.
 
-> **Student**　Any two odd numbers are both 2k + 1. Their sum is 4k + 2, which is even. Does that proof work? Please give me a hint.
+> **Learner**　I can repeat “correlation does not imply causation.” Give me a case without hints.
 >
-> **Problem Coach**　The conclusion is true. Try 3 and 5. Can the same k represent both numbers?
+> **Coach**　A town bulletin says registered stalls doubled from 60 to 120 after a bridge opened. A trade magazine cites the bulletin. The register includes 48 temporary stalls for the first time this year. Write two sentences for a museum display. What changed, and what still needs evidence?
 
-[Proof feedback](examples/mistake-review.md) · [Hall’s theorem](examples/discrete-mathematics.md) · [Counting inversions](examples/data-structures.md) · Examples are in Chinese.
+[Practice writing in English](examples/english-register.md) · [Evaluate sources](examples/historical-evidence.md) · [Compare designs](examples/design-tradeoffs.md) · [Run a C++ exercise](examples/resource-lifetime.md)
 
 ## Install
 
@@ -28,49 +28,64 @@ npx skills add ljx130012/study-skills --skill problem-coach
 Alternatively, send this request in Codex.
 
 ```text
-Use $skill-installer to install skills/study-wiki and skills/problem-coach from https://github.com/ljx130012/study-skills.
+Use $skill-installer to install skills/study-wiki and skills/problem-coach from https://github.com/ljx130012/study-skills
 ```
 
 For manual installation, copy each desired directory under `skills/` with all its contents into your Codex user skills directory, such as `~/.codex/skills/`. Check for local edits before replacing an existing copy. Reload skills or restart the client, then type `$` to check discovery. Choose one installation method to avoid duplicates.
 
-## Try it
+**Upgrading from v1.0**　Keep your study records. If you installed both via Skills CLI, run `npx skills update study-wiki problem-coach` in the original scope. For manual installs, back up local edits and replace the desired skill folders with the complete versions from [v1.1.0](https://github.com/ljx130012/study-skills/releases/tag/v1.1.0).
 
-| Task | Prompt |
+## Choose a starting point
+
+| Goal | Prompt |
 |---|---|
-| [Merge notes](skills/study-wiki/SKILL.md) | `$study-wiki Merge these slides into my graph theory notes. Keep my annotations and cite slide numbers.` |
-| Explore an assumption | `$study-wiki Everyone has a possible job. Why might a matching still fail? Give the smallest counterexample.` |
-| Prepare for an exam | `$study-wiki Turn these chapters into a concise table of conditions, first steps and common traps.` |
-| [Practice](skills/problem-coach/SKILL.md) | `$problem-coach Give me an inversion-counting problem with repeated values. One hint at a time.` |
-| See a solution | `$problem-coach Solve this directly. Explain what suggests the first step and test the boundary cases.` |
-| Review a mistake | `$problem-coach Find the first gap in my proof. Record it in my discrete math review page and test it in a new setting.` |
+| [Connect sources](skills/study-wiki/SKILL.md) | `$study-wiki Compare these three accounts. Explain the mechanism, check conflicting assumptions and cite the evidence.` |
+| Understand a distinction | `$study-wiki Show me two similar cases where a single condition changes which approach works.` |
+| [Practice independently](skills/problem-coach/SKILL.md) | `$problem-coach Give me an unfamiliar setting and mix in a case where the old method fails. No hints yet.` |
+| Review a draft | `$problem-coach Compare these drafts against the audience and goal. Separate factual errors from stylistic trade-offs and suggest one revision.` |
+| Study a topic in depth | `$study-wiki $problem-coach Map the topic, give a short diagnostic, then show one key decision. Include a blank task, optional hints and self-checks.` |
+
+Ask a narrow question for a direct answer. For interactive practice, say “wait for my attempt.” For a complete self-study lesson, ask for answers at the end.
 
 ```mermaid
 flowchart LR
-    A[Course sources] --> B[Concepts and counterexamples]
+    A[Goal and sources] --> B[Connections and a quick diagnostic]
     B --> C[Independent attempt]
-    C --> D{Sound reasoning?}
-    D -->|Gap| E[Find the first faulty step]
-    E --> F[Test a variation]
-    F --> C
-    D -->|Yes| G[Choose a method in mixed practice]
+    C -->|Concept gap| D[Contrast assumptions and evidence]
+    C -->|Execution gap| E[Model a key decision]
+    D --> C
+    E --> C
+    C -->|Ready| F[Change the setting or a condition]
+    F --> G[Explain the choice and check the outcome]
 ```
+
+## Will the same decision hold up elsewhere?
+
+| Exercise | First task | Changed situation |
+|---|---|---|
+| [Historical evidence](examples/historical-evidence.md) | Check a claim about market growth | Do more gate entries mean more visitors? |
+| [English writing](examples/english-register.md) | Adapt one request for two readers | The deadline has passed and only a phone update will work. |
+| [Product design](examples/design-tradeoffs.md) | Compare two offline lending workflows | Two disconnected desks must avoid double booking. |
+| [Programming](examples/resource-lifetime.md) | Release resources after a failed export | A background job outlives its caller. |
+
+More exercises cover [Hall’s theorem](examples/discrete-mathematics.md), [inversions](examples/data-structures.md) and [proof feedback](examples/mistake-review.md). The writing example is in English. The other examples and skill instructions are in Chinese. Both skills ask the assistant to use your language.
 
 ## Notes and privacy
 
-Both skills work in chat or with an existing Markdown or Obsidian workspace. Instructions are in Chinese and ask the assistant to answer in your language. Follow local conventions for indexes, links and logs. Keep source files read-only. When writing is permitted, the coach groups real errors and retests on one page per subject. Simulated attempts stay out of personal records. For a conversation without edits, say “read only, do not write files.”
+Work in chat or follow an existing Markdown or Obsidian workspace’s conventions for links, indexes and logs. Keep originals read-only. With permission, the coach groups real errors and retest evidence on one page per subject. It distinguishes independent work, hints and attempts after seeing an answer. Hypothetical mistakes and valid preferences stay out of personal error records. To avoid file edits, say “read only.”
 
-File access depends on the host. Keep private materials out of public repositories. Scanned PDFs, legacy PowerPoint slides and PDF export require suitable host tools. These skills include no OCR engine, video transcription service or scheduled reminders.
+The host controls file access and execution. Scans, runnable examples and physical performance checks need suitable tools or evidence. Unverified results should be identified as such. Keep private materials out of public repositories.
 
 ## Context cost
 
-Each entry points to task-specific references. Measurements for v1.0.0 use `tiktoken 0.14.0` with `o200k_base` on individual UTF-8 files with LF endings. Entry counts include YAML frontmatter.
+Measurements for v1.1.0 use `tiktoken 0.14.0` and `o200k_base` on individual UTF-8 files with LF endings. Entry counts include YAML frontmatter. References are read on demand.
 
-| Skill | Entry characters | Entry tokens | Optional reference tokens |
+| Skill | Entry characters | Entry tokens v1.0 → v1.1 | Reference tokens |
 |---|---:|---:|---|
-| study-wiki | 729 | 474 | Comprehension 383 · Exam review 354 |
-| problem-coach | 689 | 439 | Practice 395 · Error review 396 |
+| study-wiki | 704 | 474 → 431 | Synthesis 484 · Comprehension 429 · Exam review 314 |
+| problem-coach | 757 | 439 → 444 | Practice 435 · Transfer 423 · Assessment 359 · Error review 351 |
 
-The coach entry and practice guide add up to 834 tokens when counted separately. Total context varies with the model, host, source materials and responses. READMEs, examples and contribution notes live outside the skill directories.
+The coach entry and transfer guide total 867 tokens. Complex tasks may use several guides. Conversation cost also depends on the model, sources, tools and response. Examples and contribution notes live outside the skills.
 
 ## Contribute
 

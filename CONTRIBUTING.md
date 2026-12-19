@@ -32,3 +32,9 @@ npx skills add . --list
 如果修改了技能 Markdown，用 `tiktoken` 的 `o200k_base` 对 LF 换行的 UTF-8 文件逐个计数，更新两份 README 中的测量值。
 
 For edits to skill Markdown, count each UTF-8 file with LF line endings using `tiktoken` and `o200k_base`. Refresh the measurements in both READMEs.
+
+## 跨情境验收 · Transfer checks
+
+改动教学方法时，请给出原任务和一项有区分力的变化。检查换背景后能否找到共性，或条件改变后能否放弃旧方法。开放任务用同一标准评估两条合理路径，标出未验证的假设。请记录实际观察，不用一次演示推断长期学习效果。
+
+For a teaching change, provide the original task and a variation that can expose a mistaken choice. Check for a shared principle in a new setting or a changed condition that rules out the old method. For open tasks, compare two reasonable paths using the same criteria and identify untested assumptions. Report observed behavior without inferring long-term learning gains from a single trial.
