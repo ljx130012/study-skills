@@ -1,14 +1,14 @@
 # Study Skills
 
-[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.1.0](https://img.shields.io/badge/release-v1.1.0-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.1.0)　简体中文 · [English](README.en.md)
+[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.2.0](https://img.shields.io/badge/release-v1.2.0-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.2.0)　简体中文 · [English](README.en.md)
 
-**从看懂知识，到独立解题。** 两个可以分开使用的学习技能。Study Wiki 帮你把资料整理成能用来判断的知识，Problem Coach 让你在新情境下自己选方法、做出成果、核对效果。
+**大学理工科的知识梳理与独立解题训练。** Study Wiki 帮你从假设重建推导。Problem Coach 让你在没有方法提示时独立选路，再用反例、实验或代码检验。
 
-> **学员**　我能背出“相关不等于因果”。给我一组材料试试，先别讲解。
+> **学员**　五段信号依次排列，每次合并相邻两段。我算出 24 种，哪里错了？
 >
-> **教练**　镇公报说新桥开通后，登记摊位从 60 个增至 120 个。商会月刊引用了公报。登记簿注明，今年首次把 48 个临时摊计入总数。请给地方史展板写两句话。哪些变化可以确认，哪些解释还需要证据？
+> **教练**　你记录的是最终嵌套结构，还是每一步的时间顺序？先用四段试试，把两次互不干扰的合并换个顺序，看看哪份记录会变。
 
-[查看证据分析和独立练习](examples/historical-evidence.md) · [练习英语表达](examples/english-register.md) · [评价产品方案](examples/design-tradeoffs.md) · [运行 C++ 示例](examples/resource-lifetime.md)
+[独立做一次](examples/counting.md) · [检验下落模型](examples/drag.md) · [电路初值与稳态](examples/rc-step.md)
 
 ## 快速安装
 
@@ -33,42 +33,31 @@ npx skills add ljx130012/study-skills --skill problem-coach
 
 手动安装时将所需技能目录连同子目录复制到 Codex 用户技能目录（如 `~/.codex/skills/`）。同名目录已存在时先检查本地改动。重新加载技能或重启客户端后，输入 `$` 查看列表。选择一种安装方式即可，避免重复发现。
 
-**从 v1.0 升级**　保留现有学习记录。若通过 Skills CLI 安装了两项技能，在原安装范围运行 `npx skills update study-wiki problem-coach`。手动安装可从 [v1.1.0](https://github.com/ljx130012/study-skills/releases/tag/v1.1.0) 下载源码，备份本地修改后更新所需技能的整个目录。
+**从旧版升级**　保留现有学习记录。若通过 Skills CLI 安装了两项技能，在原安装范围运行 `npx skills update study-wiki problem-coach`。手动安装可从 [v1.2.0](https://github.com/ljx130012/study-skills/releases/tag/v1.2.0) 下载源码，备份本地修改后更新所需技能的整个目录。
 
-## 选一个起点
+## 从题面出发
 
-| 想达到的效果 | 可以直接发送的请求 |
+| 你想练什么 | 直接发送 |
 |---|---|
-| [整理知识](skills/study-wiki/SKILL.md) | `$study-wiki 对照这三份资料，梳理能解释现象的机制、可能冲突的前提和证据出处。` |
-| 讲透一个难点 | `$study-wiki 两个方法看起来都能用。给我两个相似场景，讲清哪条条件会改变选择。` |
-| [独立练习](skills/problem-coach/SKILL.md) | `$problem-coach 换一个我没见过的背景考我，混入一道原方法会失效的题，先不要提示。` |
-| 评价作品 | `$problem-coach 从受众和目标出发比较我的两篇稿子。指出最值得改的一处，区分事实错误和风格取舍。` |
-| 系统学习 | `$study-wiki $problem-coach 先给全貌和短诊断，再围绕关键能力做一次示范，给我空白练习、提示和自评标准。` |
+| [知识梳理](skills/study-wiki/SKILL.md) | `$study-wiki 对照课件和已有笔记，找出没有讲清的推导。保留完整段落，只补缺口。` |
+| 建模与验证 | `$study-wiki 从受力图推到方程，再从曲线反推参数。说明哪些假设能用实验检验。` |
+| [陌生题陪练](skills/problem-coach/SKILL.md) | `$problem-coach 混合两章出题，隐藏方法名。先等我写下第一步，再逐层提示。` |
+| 编程与批改 | `$problem-coach 用最小输入检验我的实现，先让我找出不变量在哪里失效。` |
+| 联合复习 | `$study-wiki $problem-coach 先给知识主线和短诊断，再示范关键判断。留一题从零完成，提示和解答分开。` |
 
-普通问题直接回答。想自己做，说明“先等我作答”。要自学讲义，可以要求“一次给全，答案后置”。
+要完整解法就直接说明。要求独立练习时，先提交自己的选择和依据。换背景时检验能否认出相同结构，改条件时检验能否及时换方法。
 
-```mermaid
-flowchart LR
-    A[目标与资料] --> B[知识联系和短诊断]
-    B --> C[独立尝试]
-    C -->|概念不清| D[对照前提与证据]
-    C -->|执行受阻| E[示范关键决策]
-    D --> C
-    E --> C
-    C -->|能独立完成| F[换背景或改变条件]
-    F --> G[说明选择并检验结果]
-```
+## 七组可复现练习
 
-## 同一个判断，换个地方还会用吗？
-
-| 练习 | 第一项任务 | 换条件后 |
-|---|---|---|
-| [史料分析](examples/historical-evidence.md) | 核对摊位是否翻倍 | 闸机计数能说明到访者变多吗？ |
-| [英语写作](examples/english-register.md) | 给不同读者写同一个请求 | 截止时间已过，改用电话怎么办？ |
-| [产品设计](examples/design-tradeoffs.md) | 比较两套线下借用流程 | 两个窗口断联时怎样避免重复承诺？ |
-| [程序设计](examples/resource-lifetime.md) | 保证失败重试时正确释放资源 | 工作改到后台后，谁持有资源？ |
-
-更多练习见 [Hall 定理](examples/discrete-mathematics.md)、[逆序对](examples/data-structures.md)和[证明复盘](examples/mistake-review.md)。
+| 任务 | 改动哪个条件？ |
+|---|---|
+| [组合计数](examples/counting.md) | 计结构、计历史，或限制两侧大小 |
+| [Hall 定理](examples/discrete-mathematics.md) | 给资源增加容量，或要求任意一个岗位失效后仍能分配 |
+| [证明订正](examples/mistake-review.md) | 判断哪些参数可以共用 |
+| [逆序对](examples/data-structures.md) | 比较符号改变，能否复用同一个指针？ |
+| [C++ 资源管理](examples/resource-lifetime.md) | 异常退出与异步执行怎样改变资源寿命？ |
+| [大学物理](examples/drag.md) | 单位和极限都对，运动规律仍可能错在哪里？ |
+| [一阶 RC 电路](examples/rc-step.md) | 增加负载后，稳态和时间常数怎样变化？ |
 
 ## 使用边界
 
@@ -78,14 +67,14 @@ flowchart LR
 
 ## 上下文开销
 
-v1.1.0 按 UTF-8、LF 换行，用 `tiktoken 0.14.0` 的 `o200k_base` 对文件独立计数。入口包含 YAML 元数据。参考文件按需读取。
+用 `tiktoken 0.14.0` 的 `o200k_base` 对 UTF-8、LF 换行文件逐个计数，入口含 YAML。专项参考只在需要时加载。
 
-| 技能 | 入口字符 | v1.0 → v1.1 入口 Token | 各参考文件 Token |
+| 技能 | 入口字符 | v1.1 → v1.2 入口 Token | 各参考文件 Token |
 |---|---:|---:|---|
-| study-wiki | 704 | 474 → 431 | 知识综合 484 · 理解与应用 429 · 考前精炼 314 |
-| problem-coach | 757 | 439 → 444 | 分步练习 435 · 迁移设计 423 · 开放任务评价 359 · 复盘记录 351 |
+| study-wiki | 729 | 431 → 447 | 知识综合 417 · 原理与建模 479 · 考前精炼 314 |
+| problem-coach | 714 | 444 → 425 | 分步练习 426 · 迁移设计 393 · 验解与反馈 437 · 复盘记录 333 |
 
-例如陪练入口加迁移设计共 867 个 Token。复杂任务可能读取多份参考。实际对话还受模型、资料、工具和回复影响。示例与贡献指南不随技能加载。
+实际消耗还包括所选参考、资料、工具和回复。以上计量不代表学习效果。
 
 ## 参与改进
 

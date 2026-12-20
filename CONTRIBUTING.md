@@ -38,3 +38,9 @@ For edits to skill Markdown, count each UTF-8 file with LF line endings using `t
 改动教学方法时，请给出原任务和一项有区分力的变化。检查换背景后能否找到共性，或条件改变后能否放弃旧方法。开放任务用同一标准评估两条合理路径，标出未验证的假设。请记录实际观察，不用一次演示推断长期学习效果。
 
 For a teaching change, provide the original task and a variation that can expose a mistaken choice. Check for a shared principle in a new setting or a changed condition that rules out the old method. For open tasks, compare two reasonable paths using the same criteria and identify untested assumptions. Report observed behavior without inferring long-term learning gains from a single trial.
+
+## 理工科示例 · STEM examples
+
+请写清前提、符号、适用范围和一条独立核验途径。证明题检查方向与反例，模型题检查单位、初边值和极限，程序题附最小失败输入和复现环境。将实测、仿真和理论预测分开。不要用未公开的试卷或个人错题作为公共样例。
+
+State assumptions, notation, scope and an independent check. Test proof directions, model units and boundary conditions, or provide a minimal failing input and the compiler settings. Distinguish measurement, simulation and theory. Use original public examples.

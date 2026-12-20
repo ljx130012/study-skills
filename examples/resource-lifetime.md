@@ -93,3 +93,33 @@ int render(const Palette& p, bool fail) {
 函数返回时局部名额已经释放，原引用也可能在后台使用前失效。一个方案是让队列持有工作对象，工作对象保存调色板副本，并在自身构造时取得名额。工作结束或取消时销毁它。队列可转移指向工作对象的独占指针，无需复制 `Slot`。验收时分别检查提交失败、排队期间、正常完成和取消。能说明对象活到哪一步，比只写一个智能指针名称更有说服力。
 
 </details>
+
+## 如果异常在构造期间发生
+
+在原练习中加一个对象，首个成员是 `Slot slot;`，构造函数体第一句就抛异常。预测该对象本身的析构函数和成员析构函数各会不会执行。写出可以区分两种情况的断言。
+
+<details>
+<summary>提示</summary>
+
+分别记录完整构造结束的对象和还在构造中的对象。
+
+</details>
+
+<details>
+<summary>可独立插入原程序的测试</summary>
+
+把下段加入原来的 `main` 开头。外层对象的构造没有完成，因此不会调用其析构函数。已经完成构造的成员仍会按逆序销毁。若改成在构造函数体内用裸指针申请名额，仅在外层析构中释放，异常路径就会漏掉清理。
+
+```cpp
+bool destroyed = false;
+struct Job {
+    Slot slot;
+    bool& flag;
+    explicit Job(bool& f) : flag(f) { throw std::runtime_error("setup"); }
+    ~Job() { flag = true; }
+};
+try { Job job(destroyed); assert(false); }
+catch (const std::runtime_error&) { assert(!destroyed && busy == 0); }
+```
+
+</details>
