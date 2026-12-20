@@ -1,6 +1,6 @@
 # Study Skills
 
-[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.2.0](https://img.shields.io/badge/release-v1.2.0-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.2.0)　[简体中文](README.md) · English
+[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.2.1](https://img.shields.io/badge/release-v1.2.1-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.2.1)　[简体中文](README.md) · English
 
 **Two skills for university STEM.** Study Wiki rebuilds a derivation from its assumptions. Problem Coach helps you choose a method on an unfamiliar problem and check it with a counterexample, experiment or program.
 
@@ -33,13 +33,17 @@ Use $skill-installer to install skills/study-wiki and skills/problem-coach from 
 
 For manual installation, copy each desired directory under `skills/` with all its contents into your Codex user skills directory, such as `~/.codex/skills/`. Check for local edits before replacing an existing copy. Reload skills or restart the client, then type `$` to check discovery. Choose one installation method to avoid duplicates.
 
-**Upgrading**　Keep your study records. If you installed both via Skills CLI, run `npx skills update study-wiki problem-coach` in the original scope. For manual installs, back up local edits and replace the desired skill folders with the complete versions from [v1.2.0](https://github.com/ljx130012/study-skills/releases/tag/v1.2.0).
+**Upgrading**　Keep your study records. If you installed both via Skills CLI, run `npx skills update study-wiki problem-coach` in the original scope. For manual installs, back up local edits and replace the desired skill folders with the complete versions from [v1.2.1](https://github.com/ljx130012/study-skills/releases/tag/v1.2.1).
+
+## How the skills use your course materials
+
+Study Wiki follows the vocabulary and notation of your lectures and explains steps omitted on the slides. For a full collection, it reviews every page, including tables, worked examples, hints and navigation. Problem Coach uses the question format of your exams, connects grading criteria to the reasoning and keeps hints separate from solutions. Without course materials, both skills use standard textbook language and label original exercises.
 
 ## Start with a problem
 
 | Goal | Prompt |
 |---|---|
-| [Review notes](skills/study-wiki/SKILL.md) | `$study-wiki Compare the slides with my notes. Fill missing derivations and link to existing explanations.` |
+| [Review notes](skills/study-wiki/SKILL.md) | `$study-wiki Review all my notes against the lectures. Explain omitted steps and revise unclear text in tables and worked examples too.` |
 | Model a system | `$study-wiki Derive the equation from a force diagram. Which assumptions could I test against a measured curve?` |
 | [Practice independently](skills/problem-coach/SKILL.md) | `$problem-coach Mix problems from two chapters. Hide method names and wait for my first step before giving hints.` |
 | Debug an argument | `$problem-coach Give me a small input that breaks my invariant. Let me locate the first bad update.` |
@@ -71,10 +75,10 @@ The host controls file access and execution. Scans, runnable examples and physic
 
 Individual UTF-8 files with LF endings measured with `tiktoken 0.14.0` and `o200k_base`. Entry counts include YAML. References load on demand.
 
-| Skill | Entry characters | Entry tokens v1.1 → v1.2 | Reference tokens |
+| Skill | Entry characters | Entry tokens v1.2.0 → v1.2.1 | Reference tokens |
 |---|---:|---:|---|
-| study-wiki | 729 | 431 → 447 | Synthesis 417 · Principles and models 479 · Exam review 314 |
-| problem-coach | 714 | 444 → 425 | Practice 426 · Transfer 393 · Validation 437 · Error review 333 |
+| study-wiki | 900 | 447 → 591 | Synthesis 723 · Principles and models 479 · Exam review 337 |
+| problem-coach | 898 | 425 → 583 | Practice 660 · Transfer 393 · Validation 452 · Error review 333 |
 
 Actual context includes selected references, sources, tools and responses. Token counts do not measure learning outcomes.
 

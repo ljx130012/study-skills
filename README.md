@@ -1,8 +1,8 @@
 # Study Skills
 
-[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.2.0](https://img.shields.io/badge/release-v1.2.0-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.2.0)　简体中文 · [English](README.en.md)
+[![MIT](https://img.shields.io/badge/license-MIT-22664f)](LICENSE) [![v1.2.1](https://img.shields.io/badge/release-v1.2.1-3556a3)](https://github.com/ljx130012/study-skills/releases/tag/v1.2.1)　简体中文 · [English](README.en.md)
 
-**大学理工科的知识梳理与独立解题训练。** Study Wiki 帮你从假设重建推导。Problem Coach 让你在没有方法提示时独立选路，再用反例、实验或代码检验。
+**大学理工科的知识梳理与独立解题训练。** Study Wiki 从定义和假设出发，逐步说明结论是怎样得到的。Problem Coach 帮助你独立选择解题方法，并用反例、实验或程序检验结果。
 
 > **学员**　五段信号依次排列，每次合并相邻两段。我算出 24 种，哪里错了？
 >
@@ -33,17 +33,21 @@ npx skills add ljx130012/study-skills --skill problem-coach
 
 手动安装时将所需技能目录连同子目录复制到 Codex 用户技能目录（如 `~/.codex/skills/`）。同名目录已存在时先检查本地改动。重新加载技能或重启客户端后，输入 `$` 查看列表。选择一种安装方式即可，避免重复发现。
 
-**从旧版升级**　保留现有学习记录。若通过 Skills CLI 安装了两项技能，在原安装范围运行 `npx skills update study-wiki problem-coach`。手动安装可从 [v1.2.0](https://github.com/ljx130012/study-skills/releases/tag/v1.2.0) 下载源码，备份本地修改后更新所需技能的整个目录。
+**从旧版升级**　保留现有学习记录。若通过 Skills CLI 安装了两项技能，在原安装范围运行 `npx skills update study-wiki problem-coach`。手动安装可从 [v1.2.1](https://github.com/ljx130012/study-skills/releases/tag/v1.2.1) 下载源码，备份本地修改后更新所需技能的整个目录。
 
-## 从题面出发
+## 如何参照课程材料整理笔记和试题
+
+Study Wiki 沿用课件中的术语和符号，补充幻灯片中省略的推导。要求整理整个知识库时，它会逐页阅读正文、表格、例题、折叠内容和导航说明。Problem Coach 参照试卷的设问方式编写题目，说明每个评分点所依据的推理，并将提示与参考答案分开。没有课程原件时，两项技能均采用规范的教材用语，明确标注自拟题与参考解答。
+
+## 使用示例
 
 | 你想练什么 | 直接发送 |
 |---|---|
-| [知识梳理](skills/study-wiki/SKILL.md) | `$study-wiki 对照课件和已有笔记，找出没有讲清的推导。保留完整段落，只补缺口。` |
+| [知识梳理](skills/study-wiki/SKILL.md) | `$study-wiki 参照课件逐页整理全部笔记。请补全推导，同时改写表格和例题中不够清楚的说明。` |
 | 建模与验证 | `$study-wiki 从受力图推到方程，再从曲线反推参数。说明哪些假设能用实验检验。` |
 | [陌生题陪练](skills/problem-coach/SKILL.md) | `$problem-coach 混合两章出题，隐藏方法名。先等我写下第一步，再逐层提示。` |
 | 编程与批改 | `$problem-coach 用最小输入检验我的实现，先让我找出不变量在哪里失效。` |
-| 联合复习 | `$study-wiki $problem-coach 先给知识主线和短诊断，再示范关键判断。留一题从零完成，提示和解答分开。` |
+| 联合复习 | `$study-wiki $problem-coach 先说明各章的联系，再用一道例题示范如何选择方法。另留一道独立练习，提示和解答分开。` |
 
 要完整解法就直接说明。要求独立练习时，先提交自己的选择和依据。换背景时检验能否认出相同结构，改条件时检验能否及时换方法。
 
@@ -51,7 +55,7 @@ npx skills add ljx130012/study-skills --skill problem-coach
 
 | 任务 | 改动哪个条件？ |
 |---|---|
-| [组合计数](examples/counting.md) | 计结构、计历史，或限制两侧大小 |
+| [组合计数](examples/counting.md) | 记录合并的结构和记录合并的次序，为什么会得到不同的计数结果？ |
 | [Hall 定理](examples/discrete-mathematics.md) | 给资源增加容量，或要求任意一个岗位失效后仍能分配 |
 | [证明订正](examples/mistake-review.md) | 判断哪些参数可以共用 |
 | [逆序对](examples/data-structures.md) | 比较符号改变，能否复用同一个指针？ |
@@ -69,10 +73,10 @@ npx skills add ljx130012/study-skills --skill problem-coach
 
 用 `tiktoken 0.14.0` 的 `o200k_base` 对 UTF-8、LF 换行文件逐个计数，入口含 YAML。专项参考只在需要时加载。
 
-| 技能 | 入口字符 | v1.1 → v1.2 入口 Token | 各参考文件 Token |
+| 技能 | 入口字符 | v1.2.0 → v1.2.1 入口 Token | 各参考文件 Token |
 |---|---:|---:|---|
-| study-wiki | 729 | 431 → 447 | 知识综合 417 · 原理与建模 479 · 考前精炼 314 |
-| problem-coach | 714 | 444 → 425 | 分步练习 426 · 迁移设计 393 · 验解与反馈 437 · 复盘记录 333 |
+| study-wiki | 900 | 447 → 591 | 知识综合 723 · 原理与建模 479 · 考前精炼 337 |
+| problem-coach | 898 | 425 → 583 | 分步练习 660 · 迁移设计 393 · 验解与反馈 452 · 复盘记录 333 |
 
 实际消耗还包括所选参考、资料、工具和回复。以上计量不代表学习效果。
 
